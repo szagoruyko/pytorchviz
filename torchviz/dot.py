@@ -1,9 +1,20 @@
+import shutil
+import warnings
 from collections import namedtuple
 from distutils.version import LooseVersion
-from graphviz import Digraph
+
 import torch
+from graphviz import Digraph
 from torch.autograd import Variable
-import warnings
+
+if shutil.which("dot") is None:
+    raise RuntimeError(
+        "Graphviz 'dot' executable not found. "
+        "Please install Graphviz:\n"
+        "  Linux: sudo apt install graphviz\n"
+        "  macOS: brew install graphviz\n"
+        "  Windows: https://graphviz.org/download/ and add to PATH"
+    )
 
 Node = namedtuple('Node', ('name', 'inputs', 'attr', 'op'))
 
