@@ -17,7 +17,7 @@ setup_info = dict(
     url='https://github.com/pytorch/pytorchviz',
     description='A small package to create visualizations of PyTorch execution graphs',
     long_description=long_description,
-    license='BSD',
+    license='MIT',
 
     # Package info
     packages=find_packages(exclude=('test',)),
